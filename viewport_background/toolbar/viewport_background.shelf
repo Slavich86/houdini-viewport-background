@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<shelfDocument>
+  <!-- This file contains definitions of shelves, toolbars, and tools.
+ It should not be hand-edited when it is being used by the application.
+ Note, that two definitions of the same element are not allowed in
+ a single file. -->
+
+  <toolshelf name="viewport_background" label="Viewport BG">
+    <memberTool name="viewport_background_toggle"/>
+    <memberTool name="viewport_background_aces1"/>
+    <memberTool name="viewport_background_aces2"/>
+  </toolshelf>
+
+  <tool name="viewport_background_toggle" label="BG On / Off" icon="LOP_camera">
+    <helpText><![CDATA[= BG On / Off =
+
+"""Toggle background color compensation for the selected OBJ camera or Camera LOP. Click again to restore the original image path."""
+
+Supports sRGB JPG, JPEG and PNG. Images are not converted. Each camera can be enabled separately.
+]]></helpText>
+    <script scriptType="python"><![CDATA[import runpy, hou
+runpy.run_path(hou.expandString("$HOUDINI_USER_PREF_DIR/viewport_background/toggle.py"))["run"](kwargs)
+]]></script>
+  </tool>
+
+  <tool name="viewport_background_aces1" label="ACES 1" icon="LOP_camera">
+    <helpText><![CDATA[= ACES 1 =
+
+"""Switch the viewport to ACES 1.0 - SDR Video and update compensation for enabled camera backgrounds."""
+
+The render working space and output settings stay unchanged. Set the startup View Transform in Preferences > Color Transform.
+]]></helpText>
+    <script scriptType="python"><![CDATA[import runpy, hou
+runpy.run_path(hou.expandString("$HOUDINI_USER_PREF_DIR/viewport_background/toggle.py"))["set_mode"](1, kwargs)
+]]></script>
+  </tool>
+
+  <tool name="viewport_background_aces2" label="ACES 2" icon="LOP_camera">
+    <helpText><![CDATA[= ACES 2 =
+
+"""Switch the viewport to ACES 2.0 - SDR 100 nits (Rec.709) and update compensation for enabled camera backgrounds."""
+
+The render working space and output settings stay unchanged. Set the startup View Transform in Preferences > Color Transform.
+]]></helpText>
+    <script scriptType="python"><![CDATA[import runpy, hou
+runpy.run_path(hou.expandString("$HOUDINI_USER_PREF_DIR/viewport_background/toggle.py"))["set_mode"](2, kwargs)
+]]></script>
+  </tool>
+</shelfDocument>

@@ -1,0 +1,6 @@
+{
+  "enable": true,
+  "show": true,
+  "load_package_once": true,
+  "hpath": "$HOUDINI_USER_PREF_DIR/viewport_background"
+}

@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+**/plates/
+**/runtime/
+**/backups/
+*.hip
+*.hiplc
+*.hipnc
